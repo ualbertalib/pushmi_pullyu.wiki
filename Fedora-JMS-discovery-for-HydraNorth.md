@@ -147,8 +147,9 @@ NOTE: DOI miniting may happen which will yield another JMS message update:
 ## Differences in Hydranorth2
 - JMS messages have more information in hydranorth2 (TODO)
 - HydraNorth JMS messages seem to only contain the header info? No body is given unlike Hydranorth2
-Sample Object:
-```
+
+Sample Object from Hydranorth:
+```ruby
 #<Stomp::Message:0x00000002371070
  @body="",
  @command="MESSAGE",
@@ -181,6 +182,52 @@ Sample Object:
   "timestamp:1489698488672\n" +
   "\n" +
   "\u0000">
+```
+
+Sample Object from HydraNorth2:
+```ruby
+#<Stomp::Message:0x00000000d61f78
+ @body=
+  "{\"id\":\"http://127.0.0.1:8984/rest/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2\",\"type\":[\"http://www.w3.org/ns/ldp#Container\",\"http://fedora.info/definitions/v4/repository#Resource\",\"http://fedora.info/definitions/v4/repository#Container\",\"http://www.w3.org/ns/ldp#RDFSource\",\"http://www.w3.org/ns/prov#Entity\"],\"isPartOf\":\"http://127.0.0.1:8984/rest\",\"wasGeneratedBy\":{\"type\":[\"http://fedora.info/definitions/v4/event#ResourceCreation\",\"http://fedora.info/definitions/v4/event#ResourceModification\",\"http://www.w3.org/ns/prov#Activity\"],\"identifier\":\"urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2\",\"atTime\":\"2017-03-16T21:19:28.244Z\"},\"wasAttributedTo\":[{\"type\":\"http://www.w3.org/ns/prov#Person\",\"name\":\"bypassAdmin\"},{\"type\":\"http://www.w3.org/ns/prov#SoftwareAgent\",\"name\":\"Faraday v0.10.1\"}],\"@context\":{\"prov\":\"http://www.w3.org/ns/prov#\",\"foaf\":\"http://xmlns.com/foaf/0.1/\",\"dcterms\":\"http://purl.org/dc/terms/\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"type\":\"@type\",\"id\":\"@id\",\"name\":{\"@id\":\"foaf:name\",\"@type\":\"xsd:string\"},\"identifier\":{\"@id\":\"dcterms:identifier\",\"@type\":\"@id\"},\"isPartOf\":{\"@id\":\"dcterms:isPartOf\",\"@type\":\"@id\"},\"atTime\":{\"@id\":\"prov:atTime\",\"@type\":\"xsd:dateTime\"},\"wasAttributedTo\":{\"@id\":\"prov:wasAttributedTo\",\"@type\":\"@id\"},\"wasGeneratedBy\":{\"@id\":\"prov:wasGeneratedBy\",\"@type\":\"@id\"}}}",
+ @command="MESSAGE",
+ @headers=
+  {"expires"=>"0",
+   "org.fcrepo.jms.identifier"=>"/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2",
+   "org.fcrepo.jms.user"=>"bypassAdmin",
+   "org.fcrepo.jms.resourceType"=>
+    "http://www.w3.org/ns/ldp#Container,http://fedora.info/definitions/v4/repository#Resource,http://fedora.info/definitions/v4/repository#Container,http://www.w3.org/ns/ldp#RDFSource",
+   "destination"=>"/topic/fedora",
+   "org.fcrepo.jms.eventType"=>
+    "http://fedora.info/definitions/v4/event#ResourceCreation,http://fedora.info/definitions/v4/event#ResourceModification",
+   "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba",
+   "priority"=>"4",
+   "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8984/rest",
+   "org.fcrepo.jms.eventID"=>"urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2",
+   "org.fcrepo.jms.timestamp"=>"1489699168244",
+   "message-id"=>"ID:murny-34627-1489699146807-4:1:1:1:1",
+   "persistent"=>"true",
+   "org.fcrepo.jms.userAgent"=>"Faraday v0.10.1",
+   "timestamp"=>"1489699168433"},
+ @original=
+  "MESSAGE\n" +
+  "expires:0\n" +
+  "org.fcrepo.jms.identifier:/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2\n" +
+  "org.fcrepo.jms.user:bypassAdmin\n" +
+  "org.fcrepo.jms.resourceType:http://www.w3.org/ns/ldp#Container,http://fedora.info/definitions/v4/repository#Resource,http://fedora.info/definitions/v4/repository#Container,http://www.w3.org/ns/ldp#RDFSource\n" +
+  "destination:/topic/fedora\n" +
+  "org.fcrepo.jms.eventType:http://fedora.info/definitions/v4/event#ResourceCreation,http://fedora.info/definitions/v4/event#ResourceModification\n" +
+  "subscription:506d73961e148f1f3f6a08b86609c69434cceaba\n" +
+  "priority:4\n" +
+  "org.fcrepo.jms.baseURL:http://127.0.0.1:8984/rest\n" +
+  "org.fcrepo.jms.eventID:urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2\n" +
+  "org.fcrepo.jms.timestamp:1489699168244\n" +
+  "message-id:ID:murny-34627-1489699146807-4:1:1:1:1\n" +
+  "persistent:true\n" +
+  "org.fcrepo.jms.userAgent:Faraday v0.10.1\n" +
+  "timestamp:1489699168433\n" +
+  "\n" +
+  "{\"id\":\"http://127.0.0.1:8984/rest/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2\",\"type\":[\"http://www.w3.org/ns/ldp#Container\",\"http://fedora.info/definitions/v4/repository#Resource\",\"http://fedora.info/definitions/v4/repository#Container\",\"http://www.w3.org/ns/ldp#RDFSource\",\"http://www.w3.org/ns/prov#Entity\"],\"isPartOf\":\"http://127.0.0.1:8984/rest\",\"wasGeneratedBy\":{\"type\":[\"http://fedora.info/definitions/v4/event#ResourceCreation\",\"http://fedora.info/definitions:
+/v4/event#ResourceModification\",\"http://www.w3.org/ns/prov#Activity\"],\"identifier\":\"urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2\",\"atTime\":\"2017-03-16T21:19:28.244Z\"},\"wasAttributedTo\":[{\"type\":\"http://www.w3.org/ns/prov#Person\",\"name\":\"bypassAdmin\"},{\"type\":\"http://www.w3.org/ns/prov#SoftwareAgent\",\"name\":\"Faraday v0.10.1\"}],\"@context\":{\"prov\":\"http://www.w3.org/ns/prov#\",\"foaf\":\"http://xmlns.com/foaf/0.1/\",\"dcterms\":\"http://purl.org/dc/terms/\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"type\":\"@type\",\"id\":\"@id\",\"name\":{\"@id\":\"foaf:name\",\"@type\":\"xsd:string\"},\"identifier\":{\"@id\":\"dcterms:identifier\",\"@type\":\"@id\"},\"isPartOf\":{\"@id\":\"dcterms:isPartOf\",\"@type\":\"@id\"},\"atTime\":{\"@id\":\"prov:atTime\",\"@type\":\"xsd:dateTime\"},\"wasAttributedTo\":{\"@id\":\"prov:wasAttributedTo\",\"@type\":\"@id\"},\"wasGeneratedBy\":{\"@id\":\"prov:wasGeneratedBy\",\"@type\":\"@id\"}}}\u0000">
 ```
 
 ## Concerns? 
