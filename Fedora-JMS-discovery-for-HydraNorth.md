@@ -50,6 +50,19 @@ Round 2:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.w3.org/ns/auth/acl#mode,http://www.jcp.org/jcr/1.0lastModified,http://www.jcp.org/jcr/1.0primaryType,info:fedora/fedora-system:def/model#hasModel,http://www.jcp.org/jcr/1.0lastModifiedBy,http://www.w3.org/ns/auth/acl#accessTo_ref,http://www.jcp.org/jcr/1.0mixinTypes,http://www.jcp.org/jcr/1.0created,http://www.jcp.org/jcr/1.0createdBy,http://www.jcp.org/jcr/1.0uuid,http://www.w3.org/ns/auth/acl#agent", "org.fcrepo.jms.identifier"=>"/dev/6d/7d/9d/be/6d7d9dbe-28e1-4871-a8fd-34555a439a28", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#NODE_ADDED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689100730", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:177", "persistent"=>"true", "timestamp"=>"1489689100732"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689100730", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:178", "persistent"=>"true", "timestamp"=>"1489689100732"} body='' command='MESSAGE' >
 ```
+
+1. First JMS is again a general `http://localhost:8983/fedora/rest/dev/` modified date being updated
+2. Creation of a `GenericFile` object
+3. Updating of the `Batch` object modified date (that was created above)
+4. Fourth is the updating of the `GenericFile` modified date 
+5. Creation of `GenericFile` content (children of GenericFile)
+6. Creation of `GenericFile` content (children of GenericFile) (again? has some more info this time)
+7. Updating of `GenericFile` content (children of GenericFile) (stuff relating to ischeckout/versions/predecessors?)
+8. Updating of `GenericFile` content (children of GenericFile) (stuff relating to ischeckout/versions/predecessors?)
+9. Updating of `GenericFile` content (children of GenericFile) (stuff relating to ischeckout/versions/predecessors?)
+10. Creation of `Hydra::AccessControls::Permission` object
+11. Updating of the `GenericFile` modified date once again
+
 * Add content and Save
 
 Attempt 1:
