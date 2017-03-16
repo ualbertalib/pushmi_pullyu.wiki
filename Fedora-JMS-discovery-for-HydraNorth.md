@@ -73,7 +73,7 @@ Attempt 2:
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/type", "org.fcrepo.jms.identifier"=>"/dev/80/49/g5/05/8049g505r", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689157283", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:179", "persistent"=>"true", "timestamp"=>"1489689157284"} body='' command='MESSAGE' >
 ```
-1. `Batch` Object is updated with Last modified date and a type (sets type to be completed from looks of it)?
+1. `Batch` Object is updated with Last modified date and a type (sets type property to "Complete" from looks of it)?
 
 ### Derivatives/Characterisation/etc Jobs fire
 
