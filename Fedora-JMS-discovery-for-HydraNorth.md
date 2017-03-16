@@ -146,6 +146,42 @@ NOTE: DOI miniting may happen which will yield another JMS message update:
 
 ## Differences in Hydranorth2
 - JMS messages have more information in hydranorth2 (TODO)
+- HydraNorth JMS messages seem to only contain the header info? No body is given unlike Hydranorth2
+Sample Object:
+```
+#<Stomp::Message:0x00000002371070
+ @body="",
+ @command="MESSAGE",
+ @headers=
+  {"expires"=>"0",
+   "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified",
+   "org.fcrepo.jms.identifier"=>"/dev",
+   "destination"=>"/topic/fedora",
+   "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED",
+   "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba",
+   "priority"=>"4",
+   "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest",
+   "org.fcrepo.jms.timestamp"=>"1489698488670",
+   "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:227",
+   "persistent"=>"true",
+   "timestamp"=>"1489698488672"},
+ @original=
+  "MESSAGE\n" +
+  "expires:0\n" +
+  "org.fcrepo.jms.properties:http://www.jcp.org/jcr/1.0lastModified\n" +
+  "org.fcrepo.jms.identifier:/dev\n" +
+  "destination:/topic/fedora\n" +
+  "org.fcrepo.jms.eventType:http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED\n" +
+  "subscription:506d73961e148f1f3f6a08b86609c69434cceaba\n" +
+  "priority:4\n" +
+  "org.fcrepo.jms.baseURL:http://127.0.0.1:8983/fedora/rest\n" +
+  "org.fcrepo.jms.timestamp:1489698488670\n" +
+  "message-id:ID:murny-40443-1489685964249-3:1:1:1:227\n" +
+  "persistent:true\n" +
+  "timestamp:1489698488672\n" +
+  "\n" +
+  "\u0000">
+```
 
 ## Concerns? 
 Messages seem to just indicate "something" changes/added....have to look up "something" in fedora...which means:
