@@ -3,16 +3,20 @@
 
 ## Generic Work Creation:
 * Click Upload Research button on homepage (https://era.library.ualberta.ca/files/new)
+Attemp 1:
 ```
-Round 1:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified", "org.fcrepo.jms.identifier"=>"/dev", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489688707575", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:147", "persistent"=>"true", "timestamp"=>"1489688707577"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://www.jcp.org/jcr/1.0primaryType,info:fedora/fedora-system:def/model#hasModel,http://www.jcp.org/jcr/1.0lastModifiedBy,http://www.jcp.org/jcr/1.0mixinTypes,http://www.jcp.org/jcr/1.0created,http://www.jcp.org/jcr/1.0createdBy,http://www.jcp.org/jcr/1.0uuid", "org.fcrepo.jms.identifier"=>"/dev/3j/33/32/25/3j333225q", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#NODE_ADDED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489688707575", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:148", "persistent"=>"true", "timestamp"=>"1489688707577"} body='' command='MESSAGE' >
-
-Round 2:
-
-<Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://www.jcp.org/jcr/1.0primaryType,info:fedora/fedora-system:def/model#hasModel,http://www.jcp.org/jcr/1.0lastModifiedBy,http://www.jcp.org/jcr/1.0mixinTypes,http://www.jcp.org/jcr/1.0created,http://www.jcp.org/jcr/1.0createdBy,http://www.jcp.org/jcr/1.0uuid", "org.fcrepo.jms.identifier"=>"/dev/80/49/g5/05/8049g505r", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#NODE_ADDED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689062367", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:167", "persistent"=>"true", "timestamp"=>"1489689062368"} body='' command='MESSAGE' >
-
 ```
+
+Attempt 2:
+```
+<Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://www.jcp.org/jcr/1.0primaryType,info:fedora/fedora-system:def/model#hasModel,http://www.jcp.org/jcr/1.0lastModifiedBy,http://www.jcp.org/jcr/1.0mixinTypes,http://www.jcp.org/jcr/1.0created,http://www.jcp.org/jcr/1.0createdBy,http://www.jcp.org/jcr/1.0uuid", "org.fcrepo.jms.identifier"=>"/dev/80/49/g5/05/8049g505r", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#NODE_ADDED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689062367", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:167", "persistent"=>"true", "timestamp"=>"1489689062368"} body='' command='MESSAGE' >
+```
+
+The first JMS is about the actual entire dev fedora (`localhost:8983/fedora/rest/dev`) being changed specifically lastmodifiedBy on? It doesn't always show up from multiple attempts but quite consistent regardless.
+
+The second JMS is the creation of a `Batch` model object
 
 * Add file and hit Start Upload button
 ```
