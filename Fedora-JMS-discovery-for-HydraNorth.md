@@ -2,7 +2,7 @@
 (WIP, will be adding more info here shortly)
 
 ## Generic Work Creation:
-* Click Upload Research button on homepage (https://era.library.ualberta.ca/files/new)
+* Click Upload Research button on homepage (or use another way to get to this url: https://era.library.ualberta.ca/files/new)
 
 Attempt 1:
 ```
