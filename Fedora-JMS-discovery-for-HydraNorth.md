@@ -2,7 +2,8 @@
 (WIP, will be adding more info here shortly)
 
 ## Generic Work Creation:
-* Click Upload Research button on homepage (or use another way to get to this url: https://era.library.ualberta.ca/files/new)
+
+### Click Upload Research button on homepage (or use another way to get to this url: https://era.library.ualberta.ca/files/new)
 
 Attempt 1:
 ```
@@ -18,7 +19,7 @@ Attempt 2:
 1. The first JMS is about the actual entire dev fedora (`localhost:8983/fedora/rest/dev`) being changed specifically lastmodifiedBy on? It doesn't always show up from multiple attempts but quite consistent regardless.
 2. The second JMS is the creation of a `Batch` model object
 
-* Add file and hit Start Upload button
+### Add file and hit Start Upload button
 
 Attempt 1:
 ```
@@ -62,7 +63,7 @@ Round 2:
 10. Creation of `Hydra::AccessControls::Permission` object
 11. Updating of the `GenericFile` modified date once again
 
-* Add content and Save
+### Add content and Save
 
 Attempt 1:
 ```
@@ -74,7 +75,7 @@ Attempt 2:
 ```
 1. `Batch` Object is updated with Last modified date and a type (sets type to be completed from looks of it)?
 
-* Derivatives/Characterisation/etc Jobs fire
+### Derivatives/Characterisation/etc Jobs fire
 
 Attempt 1:
 ```
