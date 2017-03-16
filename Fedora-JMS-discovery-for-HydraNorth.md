@@ -1,4 +1,5 @@
-# Fedora JMS discovery for HydraNorth (WIP, will be adding more info here shortly)
+# Fedora JMS discovery for HydraNorth 
+(WIP, will be adding more info here shortly)
 
 ## Generic Work Creation:
 * Click Upload Research button on homepage (https://era.library.ualberta.ca/files/new)
@@ -234,4 +235,5 @@ Sample Object from HydraNorth2:
 Messages seem to just indicate "something" changes/added....have to look up "something" in fedora...which means:
 - Performance issues?
 - How to cut and filter noise?
+
 When, how and where do we decide to preserve the items!?
