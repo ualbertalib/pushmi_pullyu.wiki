@@ -92,6 +92,11 @@ Attempt 2:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/type", "org.fcrepo.jms.identifier"=>"/dev/80/49/g5/05/8049g505r", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689162793", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:183", "persistent"=>"true", "timestamp"=>"1489689162793"} body='' command='MESSAGE' >
 ```
 
+1. Updates `GenericFile` object to include hasCollectionId/hasCollection/belongsToCommunity fields
+2. Updates `Collection` object to include hasCollectionMember/is_admin_set
+3. Updates `GenericFile` object to include bunch of info (rights/licenses/belongstoCommunity/title/creator/language/etc/etc)
+4. Updates `Batch` type (this one probably set it as complete?)
+
 ## Generic Work Updating:
 
 ### Updating title attribute
