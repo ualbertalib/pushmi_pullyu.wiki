@@ -3,7 +3,7 @@
 
 ## Generic Work Creation:
 
-### Click Upload Research button on homepage (or use another way to get to this url: https://era.library.ualberta.ca/files/new)
+#### Click Upload Research button on homepage (or use another way to get to this url: https://era.library.ualberta.ca/files/new)
 
 Attempt 1:
 ```
@@ -15,11 +15,11 @@ Attempt 2:
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://www.jcp.org/jcr/1.0primaryType,info:fedora/fedora-system:def/model#hasModel,http://www.jcp.org/jcr/1.0lastModifiedBy,http://www.jcp.org/jcr/1.0mixinTypes,http://www.jcp.org/jcr/1.0created,http://www.jcp.org/jcr/1.0createdBy,http://www.jcp.org/jcr/1.0uuid", "org.fcrepo.jms.identifier"=>"/dev/80/49/g5/05/8049g505r", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#NODE_ADDED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689062367", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:167", "persistent"=>"true", "timestamp"=>"1489689062368"} body='' command='MESSAGE' >
 ```
-
+JMS Summary:
 1. The first JMS is about the actual entire dev fedora (`localhost:8983/fedora/rest/dev`) being changed specifically lastmodifiedBy on? It doesn't always show up from multiple attempts but quite consistent regardless.
 2. The second JMS is the creation of a `Batch` model object
 
-### Add file and hit Start Upload button
+#### Add file and hit Start Upload button
 
 Attempt 1:
 ```
@@ -50,7 +50,7 @@ Round 2:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.w3.org/ns/auth/acl#mode,http://www.jcp.org/jcr/1.0lastModified,http://www.jcp.org/jcr/1.0primaryType,info:fedora/fedora-system:def/model#hasModel,http://www.jcp.org/jcr/1.0lastModifiedBy,http://www.w3.org/ns/auth/acl#accessTo_ref,http://www.jcp.org/jcr/1.0mixinTypes,http://www.jcp.org/jcr/1.0created,http://www.jcp.org/jcr/1.0createdBy,http://www.jcp.org/jcr/1.0uuid,http://www.w3.org/ns/auth/acl#agent", "org.fcrepo.jms.identifier"=>"/dev/6d/7d/9d/be/6d7d9dbe-28e1-4871-a8fd-34555a439a28", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#NODE_ADDED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689100730", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:177", "persistent"=>"true", "timestamp"=>"1489689100732"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689100730", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:178", "persistent"=>"true", "timestamp"=>"1489689100732"} body='' command='MESSAGE' >
 ```
-
+JMS Summary:
 1. First JMS is again a general `http://localhost:8983/fedora/rest/dev/` modified date being updated
 2. Creation of a `GenericFile` object
 3. Updating of the `Batch` object modified date (that was created in step above)
@@ -63,7 +63,7 @@ Round 2:
 10. Creation of `Hydra::AccessControls::Permission` object
 11. Updating of the `GenericFile` modified date once again
 
-### Add content and Save
+#### Add content and Save
 
 Attempt 1:
 ```
@@ -73,9 +73,10 @@ Attempt 2:
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/type", "org.fcrepo.jms.identifier"=>"/dev/80/49/g5/05/8049g505r", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689157283", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:179", "persistent"=>"true", "timestamp"=>"1489689157284"} body='' command='MESSAGE' >
 ```
+JMS Summary:
 1. `Batch` Object is updated with Last modified date and a type (sets type property to "processing")
 
-### Derivatives/Characterisation/etc Jobs fire
+#### Derivatives/Characterisation/etc Jobs fire
 
 Attempt 1:
 ```
@@ -91,7 +92,7 @@ Attempt 2:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://purl.org/dc/terms/license,http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/source,http://purl.org/dc/terms/relation,http://purl.org/dc/terms/language,http://terms.library.ualberta.ca/identifiers/hasCollection,http://terms.library.ualberta.ca/identifiers/hasCollectionId,http://purl.org/dc/terms/creator,http://purl.org/dc/terms/subject,http://purl.org/dc/terms/created,http://purl.org/dc/terms/type,http://www.jcp.org/jcr/1.0lastModifiedBy,http://purl.org/dc/terms/title,http://purl.org/dc/terms/isVersionOf,http://terms.library.ualberta.ca/identifiers/belongsToCommunity,http://purl.org/dc/terms/rights", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_ADDED,http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689162363", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:182", "persistent"=>"true", "timestamp"=>"1489689162364"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/type", "org.fcrepo.jms.identifier"=>"/dev/80/49/g5/05/8049g505r", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689162793", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:183", "persistent"=>"true", "timestamp"=>"1489689162793"} body='' command='MESSAGE' >
 ```
-
+JMS Summary:
 1. Updates `GenericFile` object to include hasCollectionId/hasCollection/belongsToCommunity fields
 2. Updates `Collection` object to include hasCollectionMember/is_admin_set
 3. Updates `GenericFile` object to include bunch of info that user entered in previous form such as (rights/licenses/belongstoCommunity/title/creator/language/etc/etc)
@@ -99,9 +100,7 @@ Attempt 2:
 
 ## Generic Work Updating:
 
-### Updating title attribute
-
-* Update title and hit update:
+#### Update title and hit update:
 
 Attempt 1:
 ```
@@ -123,6 +122,7 @@ Attempt 2:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,info:fedora/fedora-system:def/relations-external#hasCollectionMember,http://terms.library.ualberta.ca/identifiers/is_admin_set", "org.fcrepo.jms.identifier"=>"/dev/00/00/00/00/000000000", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689741067", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:196", "persistent"=>"true", "timestamp"=>"1489689741068"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/source,http://purl.org/dc/terms/subject,http://purl.org/dc/terms/created,http://purl.org/dc/terms/type,http://purl.org/dc/terms/modified,http://purl.org/dc/terms/relation,http://purl.org/dc/terms/title,http://purl.org/dc/terms/language,http://terms.library.ualberta.ca/identifiers/belongsToCommunity", "org.fcrepo.jms.identifier"=>"/dev/dr/26/xx/36/dr26xx36k", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689741786", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:197", "persistent"=>"true", "timestamp"=>"1489689741787"} body='' command='MESSAGE' >
 ```
+JMS Summary:
 1. Updating of `Collection` to set hasCollectionMember/is_admin_set
 2. Updating of `GenericFile` to set hasCollection/belongsToCommunity
 3. Updating of `Collection` to set hasCollectionMember/is_admin_set (exact same as number 1?)
@@ -131,7 +131,7 @@ Attempt 2:
 6. Updating of `Community` to set hasCollectionMember/is_admin_set
 7. Finally we try to actually update the contents of `GenericFile`. We simply update all the fields given in the form (source/subject/created/type/modified/relation/title/language/belongsToCommunity)
 
-- Just hitting update with no changes:
+#### Just hitting update with no changes:
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,info:fedora/fedora-system:def/relations-external#hasCollectionMember,http://terms.library.ualberta.ca/identifiers/is_admin_set", "org.fcrepo.jms.identifier"=>"/dev/25/14/nk/48/2514nk481", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690082299", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:211", "persistent"=>"true", "timestamp"=>"1489690082300"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://terms.library.ualberta.ca/identifiers/hasCollection,http://terms.library.ualberta.ca/identifiers/belongsToCommunity", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690084001", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:212", "persistent"=>"true", "timestamp"=>"1489690084002"} body='' command='MESSAGE' >
@@ -141,9 +141,10 @@ Attempt 2:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,info:fedora/fedora-system:def/relations-external#hasCollectionMember,http://terms.library.ualberta.ca/identifiers/is_admin_set", "org.fcrepo.jms.identifier"=>"/dev/00/00/00/00/000000000", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690090049", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:216", "persistent"=>"true", "timestamp"=>"1489690090050"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/source,http://purl.org/dc/terms/subject,http://purl.org/dc/terms/created,http://purl.org/dc/terms/type,http://purl.org/dc/terms/modified,http://purl.org/dc/terms/relation,http://purl.org/dc/terms/title,http://purl.org/dc/terms/language,http://terms.library.ualberta.ca/identifiers/belongsToCommunity", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690090999", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:217", "persistent"=>"true", "timestamp"=>"1489690091000"} body='' command='MESSAGE' >
 ```
+JMS Summary:
 Exact same steps as making a title change above happens here too . 
 
-- Making a bunch of updates then hitting save
+#### Making a bunch of updates then hitting save
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,info:fedora/fedora-system:def/relations-external#hasCollectionMember,http://terms.library.ualberta.ca/identifiers/is_admin_set", "org.fcrepo.jms.identifier"=>"/dev/25/14/nk/48/2514nk481", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690198286", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:218", "persistent"=>"true", "timestamp"=>"1489690198287"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://terms.library.ualberta.ca/identifiers/hasCollection,http://terms.library.ualberta.ca/identifiers/belongsToCommunity", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690199998", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:219", "persistent"=>"true", "timestamp"=>"1489690199999"} body='' command='MESSAGE' >
@@ -155,10 +156,12 @@ Exact same steps as making a title change above happens here too .
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690207930", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:225", "persistent"=>"true", "timestamp"=>"1489690207931"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690213902", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:226", "persistent"=>"true", "timestamp"=>"1489690213903"} body='' command='MESSAGE' >
 ```
+
+JMS Summary:
 Exact same behavior as before. This time there is two extra messages and this is the result of the file becoming eligible for DOI miniting and therefore was issued into the DOI process:
 So `GenericFile` object had `AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate` updated twice.
 
-### Update Permissions
+#### Update Permissions
 
 Attempt 1:
 ```
@@ -177,7 +180,7 @@ Attempt 2:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690022922", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:209", "persistent"=>"true", "timestamp"=>"1489690022924"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate,http://terms.library.ualberta.ca/id/doi", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690025501", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:210", "persistent"=>"true", "timestamp"=>"1489690025502"} body='' command='MESSAGE' >
 ```
-
+JMS Summary:
 1. Updates `GenericFile` last modified/modified date
 2. Updates `GenericFile` DOI state (AASM state)
 3. Updates `Fedora (/dev)` last modified date
@@ -190,14 +193,15 @@ Attempt 2:
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/modified", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689971820", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:204", "persistent"=>"true", "timestamp"=>"1489689971820"} body='' command='MESSAGE' >
 ```
+JMS Summary:
 1. Updating of `GenericFile` lastModified/Modified dates
 
 
-NOTE: DOI miniting may happen which will yield another JMS message update:
+#### NOTE: DOI miniting may happen which will yield another JMS message update:
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate,http://terms.library.ualberta.ca/id/doi", "org.fcrepo.jms.identifier"=>"/dev/dr/26/xx/36/dr26xx36k", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689837275", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:203", "persistent"=>"true", "timestamp"=>"1489689837276"} body='' command='MESSAGE' >
 ```
-
+JMS Summary:
 1. Updates `GenericFile` DOI State and DOI field with new DOI
  
 ## Creating GenericFile from CLI
@@ -205,7 +209,7 @@ NOTE: DOI miniting may happen which will yield another JMS message update:
 ```
 > gf = GenericFile.create(edit_users: ['Bob'], depositor: 'Bob')
 ```
-
+JMS Summary:
 1. Updating of `Fedora (/dev)` lastModified
 2. Creation of `GenericFile` object
 3. Updating of `Fedora (/dev)` lastModified
@@ -213,6 +217,7 @@ NOTE: DOI miniting may happen which will yield another JMS message update:
 5. Updating of `GenericFile` lastModified
 
 ## Collections and Communities?
+TODO (Do we preserve Collections and Communities?)
 
 ## Differences in Hydranorth2
 - JMS messages have more information in hydranorth2 (TODO)
