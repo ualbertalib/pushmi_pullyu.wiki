@@ -1,7 +1,7 @@
 # Fedora JMS discovery for HydraNorth 
 (WIP, will be adding more info here shortly)
 
-## Generic Work Creation:
+## GenericFile Creation:
 
 #### Click Upload Research button on homepage (or use another way to get to this url: https://era.library.ualberta.ca/files/new)
 
@@ -36,7 +36,7 @@ Attempt 1:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.w3.org/ns/auth/acl#mode,http://www.jcp.org/jcr/1.0lastModified,http://www.jcp.org/jcr/1.0primaryType,info:fedora/fedora-system:def/model#hasModel,http://www.jcp.org/jcr/1.0lastModifiedBy,http://www.w3.org/ns/auth/acl#accessTo_ref,http://www.jcp.org/jcr/1.0mixinTypes,http://www.jcp.org/jcr/1.0created,http://www.jcp.org/jcr/1.0createdBy,http://www.jcp.org/jcr/1.0uuid,http://www.w3.org/ns/auth/acl#agent", "org.fcrepo.jms.identifier"=>"/dev/04/df/31/aa/04df31aa-4b35-4293-aee1-16c524186488", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#NODE_ADDED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489688741158", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:159", "persistent"=>"true", "timestamp"=>"1489688741161"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified", "org.fcrepo.jms.identifier"=>"/dev/dr/26/xx/36/dr26xx36k", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489688741158", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:160", "persistent"=>"true", "timestamp"=>"1489688741161"} body='' command='MESSAGE' >
 ```
-Round 2:
+Attempt 2:
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified", "org.fcrepo.jms.identifier"=>"/dev", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689100161", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:168", "persistent"=>"true", "timestamp"=>"1489689100163"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://id.loc.gov/vocabulary/relators/dpt,info:fedora/fedora-system:def/model#createdDate,info:fedora/fedora-system:def/model#downloadFilename,info:fedora/fedora-system:def/model#hasModel,http://scholarsphere.psu.edu/ns#relativePath,http://www.jcp.org/jcr/1.0uuid,http://www.jcp.org/jcr/1.0primaryType,AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate,info:fedora/fedora-system:def/relations-external#isPartOf_ref,http://purl.org/dc/terms/creator,http://purl.org/dc/terms/type,http://www.jcp.org/jcr/1.0lastModifiedBy,http://purl.org/dc/terms/modified,http://purl.org/dc/terms/title,http://www.jcp.org/jcr/1.0mixinTypes,http://www.jcp.org/jcr/1.0created,http://www.jcp.org/jcr/1.0createdBy", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#NODE_ADDED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689100161", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:169", "persistent"=>"true", "timestamp"=>"1489689100165"} body='' command='MESSAGE' >
@@ -98,7 +98,7 @@ JMS Summary:
 3. Updates `GenericFile` object to include bunch of info that user entered in previous form such as (rights/licenses/belongstoCommunity/title/creator/language/etc/etc)
 4. Updates `Batch` type to "Complete"
 
-## Generic Work Updating:
+## GenericFile Updating:
 
 #### Update title and hit update:
 
