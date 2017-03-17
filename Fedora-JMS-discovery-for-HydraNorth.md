@@ -177,7 +177,16 @@ Attempt 2:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690022922", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:209", "persistent"=>"true", "timestamp"=>"1489690022924"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate,http://terms.library.ualberta.ca/id/doi", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690025501", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:210", "persistent"=>"true", "timestamp"=>"1489690025502"} body='' command='MESSAGE' >
 ```
-- Just hitting save with no permission updates
+
+1. Updates `GenericFile` last modified/modified date
+2. Updates `GenericFile` DOI state (AASM state)
+3. Updates `Fedora (/dev)` last modified date
+4. Creates/Adds `Hydra::AccessControls::Permission` object with ACL#mode, primaryType, hasModel, accessTo_ref, agent, uuid, created, etc, etc (its a creation? What happens to old permission object? orphaned? nuked?)
+5. Updates `GenericFile` last modified date
+6. (potential) Updates `GenericFile` DOI State and DOI field with new DOI
+
+
+#### Just hitting save with no permission updates
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/modified", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689971820", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:204", "persistent"=>"true", "timestamp"=>"1489689971820"} body='' command='MESSAGE' >
 ```
