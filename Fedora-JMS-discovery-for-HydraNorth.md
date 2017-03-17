@@ -155,6 +155,8 @@ Exact same steps as making a title change above happens here too .
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690207930", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:225", "persistent"=>"true", "timestamp"=>"1489690207931"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate", "org.fcrepo.jms.identifier"=>"/dev/g1/58/bh/28/g158bh28p", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489690213902", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:226", "persistent"=>"true", "timestamp"=>"1489690213903"} body='' command='MESSAGE' >
 ```
+Exact same behavior as before. This time there is two extra messages and this is the result of the file becoming eligible for DOI miniting and therefore was issued into the DOI process:
+So `GenericFile` object had `AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate` updated twice.
 
 ### Update Permissions
 
