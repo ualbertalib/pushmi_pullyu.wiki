@@ -195,6 +195,17 @@ NOTE: DOI miniting may happen which will yield another JMS message update:
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,AASM::Persistence::ActiveFedoraPersistence::AASMTermsaasmstate,http://terms.library.ualberta.ca/id/doi", "org.fcrepo.jms.identifier"=>"/dev/dr/26/xx/36/dr26xx36k", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689837275", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:203", "persistent"=>"true", "timestamp"=>"1489689837276"} body='' command='MESSAGE' >
 ```
+## Creating GenericFile from CLI
+
+```
+> gf = GenericFile.create(edit_users: ['Bob'], depositor: 'Bob')
+```
+
+1. Updating of `Fedora (/dev)` lastModified
+2. Creation of `GenericFile` object
+3. Updating of `Fedora (/dev)` lastModified
+4. Creation of `Hydra::AccessControls::Permission` object
+5. Updating of `GenericFile` lastModified
 
 ## Collections and Communities?
 
