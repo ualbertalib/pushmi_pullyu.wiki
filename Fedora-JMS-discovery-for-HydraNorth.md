@@ -53,13 +53,13 @@ Round 2:
 
 1. First JMS is again a general `http://localhost:8983/fedora/rest/dev/` modified date being updated
 2. Creation of a `GenericFile` object
-3. Updating of the `Batch` object modified date (that was created above)
+3. Updating of the `Batch` object modified date (that was created in step above)
 4. Fourth is the updating of the `GenericFile` modified date 
-5. Creation of `GenericFile` content (children of GenericFile)
-6. Creation of `GenericFile` content (children of GenericFile) (again? has some more info this time)
-7. Updating of `GenericFile` content (children of GenericFile) (stuff relating to ischeckout/versions/predecessors?)
-8. Updating of `GenericFile` content (children of GenericFile) (stuff relating to ischeckout/versions/predecessors?)
-9. Updating of `GenericFile` content (children of GenericFile) (stuff relating to ischeckout/versions/predecessors?)
+5. Creation of `GenericFile` content (children of GenericFile) (stuff relating to primaryType/mixinTypes/uuid/createdBy/created/lastmodified/modifiedBy)
+6. Creation of `GenericFile` content (children of GenericFile) (similar fields as before just a few more such as /data/mimetype/has/size/hasOriginalName/digest)
+7. Updating of `GenericFile` content (children of GenericFile) (stuff relating to isCheckOut/baseVersion/predecessors/mixinTypes/versionHistory?)
+8. Updating of `GenericFile` content (children of GenericFile) (stuff relating to isCheckOut/baseVersion/predecessors?)
+9. Updating of `GenericFile` content (children of GenericFile) (stuff relating to isCheckOut/predecessors?)
 10. Creation of `Hydra::AccessControls::Permission` object
 11. Updating of the `GenericFile` modified date once again
 
@@ -73,7 +73,7 @@ Attempt 2:
 ```
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/type", "org.fcrepo.jms.identifier"=>"/dev/80/49/g5/05/8049g505r", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED,http://fedora.info/definitions/v4/repository#PROPERTY_ADDED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689157283", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:179", "persistent"=>"true", "timestamp"=>"1489689157284"} body='' command='MESSAGE' >
 ```
-1. `Batch` Object is updated with Last modified date and a type (sets type property to "Complete" from looks of it)?
+1. `Batch` Object is updated with Last modified date and a type (sets type property to "processing")
 
 ### Derivatives/Characterisation/etc Jobs fire
 
@@ -94,8 +94,8 @@ Attempt 2:
 
 1. Updates `GenericFile` object to include hasCollectionId/hasCollection/belongsToCommunity fields
 2. Updates `Collection` object to include hasCollectionMember/is_admin_set
-3. Updates `GenericFile` object to include bunch of info (rights/licenses/belongstoCommunity/title/creator/language/etc/etc)
-4. Updates `Batch` type (this one probably set it as complete?)
+3. Updates `GenericFile` object to include bunch of info that user entered in previous form such as (rights/licenses/belongstoCommunity/title/creator/language/etc/etc)
+4. Updates `Batch` type to "Complete"
 
 ## Generic Work Updating:
 
