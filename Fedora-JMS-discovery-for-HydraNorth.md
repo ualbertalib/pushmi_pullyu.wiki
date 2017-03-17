@@ -123,6 +123,13 @@ Attempt 2:
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,info:fedora/fedora-system:def/relations-external#hasCollectionMember,http://terms.library.ualberta.ca/identifiers/is_admin_set", "org.fcrepo.jms.identifier"=>"/dev/00/00/00/00/000000000", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689741067", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:196", "persistent"=>"true", "timestamp"=>"1489689741068"} body='' command='MESSAGE' >
 <Stomp::Message headers={"expires"=>"0", "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified,http://purl.org/dc/terms/source,http://purl.org/dc/terms/subject,http://purl.org/dc/terms/created,http://purl.org/dc/terms/type,http://purl.org/dc/terms/modified,http://purl.org/dc/terms/relation,http://purl.org/dc/terms/title,http://purl.org/dc/terms/language,http://terms.library.ualberta.ca/identifiers/belongsToCommunity", "org.fcrepo.jms.identifier"=>"/dev/dr/26/xx/36/dr26xx36k", "destination"=>"/topic/fedora", "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED", "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba", "priority"=>"4", "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest", "org.fcrepo.jms.timestamp"=>"1489689741786", "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:197", "persistent"=>"true", "timestamp"=>"1489689741787"} body='' command='MESSAGE' >
 ```
+1. Updating of `Collection` to set hasCollectionMember/is_admin_set
+2. Updating of `GenericFile` to set hasCollection/belongsToCommunity
+3. Updating of `Collection` to set hasCollectionMember/is_admin_set (exact same as number 1?)
+4. Updating of `Community` to set is_admin_set
+5. Updating of `GenericFile` to set belongsToCommunity
+6. Updating of `Community` to set hasCollectionMember/is_admin_set
+7. Finally we try to actually update the contents of `GenericFile`. We simply update all the fields given in the form (source/subject/created/type/modified/relation/title/language/belongsToCommunity)
 
 - Just hitting update with no changes:
 ```
