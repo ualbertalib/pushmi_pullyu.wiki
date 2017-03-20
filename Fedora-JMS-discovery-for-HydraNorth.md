@@ -1,8 +1,18 @@
-# Fedora JMS discovery for HydraNorth 
+# Fedora JMS discovery for HydraNorth
+ 
 Only fields we really care about from the JMS Stomp messages are: 
-* "org.fcrepo.jms.properties"
-* "org.fcrepo.jms.identifier" (including "org.fcrepo.jms.baseURL" which gives the full url for the object in fedora)
-* "org.fcrepo.jms.eventType"
+* "org.fcrepo.jms.properties" which indicates what fields have been altered/changed/added
+* "org.fcrepo.jms.identifier" (including "org.fcrepo.jms.baseURL") which gives the full url for the object in fedora
+* "org.fcrepo.jms.eventType" which indicated what type of event took place to generate the message: 
+  * http://fedora.info/definitions/v4/repository#NODE_ADDED
+  * http://fedora.info/definitions/v4/repository#NODE_REMOVED
+  * http://fedora.info/definitions/v4/repository#PROPERTY_ADDED
+  * http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED
+  * http://fedora.info/definitions/v4/repository#PROPERTY_REMOVED
+* "org.fcrepo.jms.timestamp" could potentially play an important impact? If it's an old message we may want to ignore it?
+
+More info here: https://wiki.duraspace.org/display/FEDORA4x/Setup+Camel+Message+Integrations#SetupCamelMessageIntegrations-MessageHeaders
+
 
 ## GenericFile Creation:
 
