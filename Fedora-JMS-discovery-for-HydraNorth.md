@@ -1,5 +1,8 @@
 # Fedora JMS discovery for HydraNorth 
-(WIP, will be adding more info here shortly)
+Only fields we really care about from the JMS Stomp messages are: 
+* "org.fcrepo.jms.properties"
+* "org.fcrepo.jms.identifier" (including "org.fcrepo.jms.baseURL" which gives the full url for the object in fedora)
+* "org.fcrepo.jms.eventType"
 
 ## GenericFile Creation:
 
