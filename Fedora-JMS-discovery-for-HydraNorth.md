@@ -321,7 +321,7 @@ Sample Object from HydraNorth2:
 ## Concerns? 
 Workflow shows big concerns regarding Hydra's implementations. 
 
-Doing a `get` request to `/files/new` creates a batch object in fedora. Uploading a file creates multiple objects in fedora. So a user can abandon the creation flow at any of these steps leaving orphaned objects in fedora? The filling of the file details on the "Describe your item" form doesn't nothing when it saves. It simply sets the batch record's type and queues a few jobs. The jobs are what updates the temporary data on the generic file. Nevermind the fact that all these details are validated on the client and not the server. 
+Doing a `get` request to `/files/new` creates a batch object in fedora (A get request is supposed to be idempotent and safe!!!!). Uploading a file creates multiple objects in fedora. So a user can abandon the creation flow at any of these steps leaving orphaned objects in fedora? The filling of the file details on the "Describe your item" form doesn't nothing when it saves. It simply sets the batch record's type and queues a few jobs. The jobs are what updates the temporary data on the generic file. Nevermind the fact that all these details are validated on the client and not the server. 
 
 Doing an update we are greedily re-saving Communities and Collections objects which wastes tons of IO to fedora. I added a `#TODO` of where I think this was done in HydraNorth's codebase: https://github.com/ualbertalib/HydraNorth/blob/4480e7f5d95ff85e41d14a55e39a9f046ed02293/app/actors/hydranorth/generic_file/actor.rb#L21-L22
 
