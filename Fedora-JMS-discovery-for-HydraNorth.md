@@ -233,7 +233,9 @@ JMS Summary:
 TODO (Do we preserve Collections and Communities?)
 
 ## Differences in Hydranorth2
-- JMS messages have more information in hydranorth2 (TODO)
+
+More details: https://github.com/ualbertalib/pushmi_pullyu/wiki/Fedora-JMS-discovery-for-HydraNorth2
+- JMS messages have more information but less details in hydranorth2
 - HydraNorth JMS messages seem to only contain the header info? No body is given unlike Hydranorth2
 
 Sample Object from Hydranorth:
