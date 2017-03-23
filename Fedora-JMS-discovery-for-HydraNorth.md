@@ -2,7 +2,7 @@
  
 Only fields we really care about from the JMS Stomp messages are: 
 * "org.fcrepo.jms.properties" which indicates what fields have been altered/changed/added
-* "org.fcrepo.jms.identifier" (including "org.fcrepo.jms.baseURL") which gives the full url for the object in fedora
+* "org.fcrepo.jms.identifier" (if you include "org.fcrepo.jms.baseURL" this will give the full url for the object in fedora)
 * "org.fcrepo.jms.eventType" which indicated what type of event took place to generate the message: 
   * http://fedora.info/definitions/v4/repository#NODE_ADDED
   * http://fedora.info/definitions/v4/repository#NODE_REMOVED
@@ -13,6 +13,93 @@ Only fields we really care about from the JMS Stomp messages are:
 
 More info here: https://wiki.duraspace.org/display/FEDORA4x/Setup+Camel+Message+Integrations#SetupCamelMessageIntegrations-MessageHeaders
 
+## Differences in Hydranorth2
+
+More details: https://github.com/ualbertalib/pushmi_pullyu/wiki/Fedora-JMS-discovery-for-HydraNorth2
+- JMS messages have more information but less details in hydranorth2
+- HydraNorth JMS messages seem to only contain the header info? No body is given unlike Hydranorth2
+
+Sample Object from Hydranorth:
+```ruby
+#<Stomp::Message:0x00000002371070
+ @body="",
+ @command="MESSAGE",
+ @headers=
+  {"expires"=>"0",
+   "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified",
+   "org.fcrepo.jms.identifier"=>"/dev",
+   "destination"=>"/topic/fedora",
+   "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED",
+   "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba",
+   "priority"=>"4",
+   "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest",
+   "org.fcrepo.jms.timestamp"=>"1489698488670",
+   "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:227",
+   "persistent"=>"true",
+   "timestamp"=>"1489698488672"},
+ @original=
+  "MESSAGE\n" +
+  "expires:0\n" +
+  "org.fcrepo.jms.properties:http://www.jcp.org/jcr/1.0lastModified\n" +
+  "org.fcrepo.jms.identifier:/dev\n" +
+  "destination:/topic/fedora\n" +
+  "org.fcrepo.jms.eventType:http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED\n" +
+  "subscription:506d73961e148f1f3f6a08b86609c69434cceaba\n" +
+  "priority:4\n" +
+  "org.fcrepo.jms.baseURL:http://127.0.0.1:8983/fedora/rest\n" +
+  "org.fcrepo.jms.timestamp:1489698488670\n" +
+  "message-id:ID:murny-40443-1489685964249-3:1:1:1:227\n" +
+  "persistent:true\n" +
+  "timestamp:1489698488672\n" +
+  "\n" +
+  "\u0000">
+```
+
+Sample Object from HydraNorth2:
+```ruby
+#<Stomp::Message:0x00000000d61f78
+ @body=
+  "{\"id\":\"http://127.0.0.1:8984/rest/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2\",\"type\":[\"http://www.w3.org/ns/ldp#Container\",\"http://fedora.info/definitions/v4/repository#Resource\",\"http://fedora.info/definitions/v4/repository#Container\",\"http://www.w3.org/ns/ldp#RDFSource\",\"http://www.w3.org/ns/prov#Entity\"],\"isPartOf\":\"http://127.0.0.1:8984/rest\",\"wasGeneratedBy\":{\"type\":[\"http://fedora.info/definitions/v4/event#ResourceCreation\",\"http://fedora.info/definitions/v4/event#ResourceModification\",\"http://www.w3.org/ns/prov#Activity\"],\"identifier\":\"urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2\",\"atTime\":\"2017-03-16T21:19:28.244Z\"},\"wasAttributedTo\":[{\"type\":\"http://www.w3.org/ns/prov#Person\",\"name\":\"bypassAdmin\"},{\"type\":\"http://www.w3.org/ns/prov#SoftwareAgent\",\"name\":\"Faraday v0.10.1\"}],\"@context\":{\"prov\":\"http://www.w3.org/ns/prov#\",\"foaf\":\"http://xmlns.com/foaf/0.1/\",\"dcterms\":\"http://purl.org/dc/terms/\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"type\":\"@type\",\"id\":\"@id\",\"name\":{\"@id\":\"foaf:name\",\"@type\":\"xsd:string\"},\"identifier\":{\"@id\":\"dcterms:identifier\",\"@type\":\"@id\"},\"isPartOf\":{\"@id\":\"dcterms:isPartOf\",\"@type\":\"@id\"},\"atTime\":{\"@id\":\"prov:atTime\",\"@type\":\"xsd:dateTime\"},\"wasAttributedTo\":{\"@id\":\"prov:wasAttributedTo\",\"@type\":\"@id\"},\"wasGeneratedBy\":{\"@id\":\"prov:wasGeneratedBy\",\"@type\":\"@id\"}}}",
+ @command="MESSAGE",
+ @headers=
+  {"expires"=>"0",
+   "org.fcrepo.jms.identifier"=>"/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2",
+   "org.fcrepo.jms.user"=>"bypassAdmin",
+   "org.fcrepo.jms.resourceType"=>
+    "http://www.w3.org/ns/ldp#Container,http://fedora.info/definitions/v4/repository#Resource,http://fedora.info/definitions/v4/repository#Container,http://www.w3.org/ns/ldp#RDFSource",
+   "destination"=>"/topic/fedora",
+   "org.fcrepo.jms.eventType"=>
+    "http://fedora.info/definitions/v4/event#ResourceCreation,http://fedora.info/definitions/v4/event#ResourceModification",
+   "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba",
+   "priority"=>"4",
+   "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8984/rest",
+   "org.fcrepo.jms.eventID"=>"urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2",
+   "org.fcrepo.jms.timestamp"=>"1489699168244",
+   "message-id"=>"ID:murny-34627-1489699146807-4:1:1:1:1",
+   "persistent"=>"true",
+   "org.fcrepo.jms.userAgent"=>"Faraday v0.10.1",
+   "timestamp"=>"1489699168433"},
+ @original=
+  "MESSAGE\n" +
+  "expires:0\n" +
+  "org.fcrepo.jms.identifier:/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2\n" +
+  "org.fcrepo.jms.user:bypassAdmin\n" +
+  "org.fcrepo.jms.resourceType:http://www.w3.org/ns/ldp#Container,http://fedora.info/definitions/v4/repository#Resource,http://fedora.info/definitions/v4/repository#Container,http://www.w3.org/ns/ldp#RDFSource\n" +
+  "destination:/topic/fedora\n" +
+  "org.fcrepo.jms.eventType:http://fedora.info/definitions/v4/event#ResourceCreation,http://fedora.info/definitions/v4/event#ResourceModification\n" +
+  "subscription:506d73961e148f1f3f6a08b86609c69434cceaba\n" +
+  "priority:4\n" +
+  "org.fcrepo.jms.baseURL:http://127.0.0.1:8984/rest\n" +
+  "org.fcrepo.jms.eventID:urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2\n" +
+  "org.fcrepo.jms.timestamp:1489699168244\n" +
+  "message-id:ID:murny-34627-1489699146807-4:1:1:1:1\n" +
+  "persistent:true\n" +
+  "org.fcrepo.jms.userAgent:Faraday v0.10.1\n" +
+  "timestamp:1489699168433\n" +
+  "\n" +
+  "{\"id\":\"http://127.0.0.1:8984/rest/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2\",\"type\":[\"http://www.w3.org/ns/ldp#Container\",\"http://fedora.info/definitions/v4/repository#Resource\",\"http://fedora.info/definitions/v4/repository#Container\",\"http://www.w3.org/ns/ldp#RDFSource\",\"http://www.w3.org/ns/prov#Entity\"],\"isPartOf\":\"http://127.0.0.1:8984/rest\",\"wasGeneratedBy\":{\"type\":[\"http://fedora.info/definitions/v4/event#ResourceCreation\",\"http://fedora.info/definitions:
+/v4/event#ResourceModification\",\"http://www.w3.org/ns/prov#Activity\"],\"identifier\":\"urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2\",\"atTime\":\"2017-03-16T21:19:28.244Z\"},\"wasAttributedTo\":[{\"type\":\"http://www.w3.org/ns/prov#Person\",\"name\":\"bypassAdmin\"},{\"type\":\"http://www.w3.org/ns/prov#SoftwareAgent\",\"name\":\"Faraday v0.10.1\"}],\"@context\":{\"prov\":\"http://www.w3.org/ns/prov#\",\"foaf\":\"http://xmlns.com/foaf/0.1/\",\"dcterms\":\"http://purl.org/dc/terms/\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"type\":\"@type\",\"id\":\"@id\",\"name\":{\"@id\":\"foaf:name\",\"@type\":\"xsd:string\"},\"identifier\":{\"@id\":\"dcterms:identifier\",\"@type\":\"@id\"},\"isPartOf\":{\"@id\":\"dcterms:isPartOf\",\"@type\":\"@id\"},\"atTime\":{\"@id\":\"prov:atTime\",\"@type\":\"xsd:dateTime\"},\"wasAttributedTo\":{\"@id\":\"prov:wasAttributedTo\",\"@type\":\"@id\"},\"wasGeneratedBy\":{\"@id\":\"prov:wasGeneratedBy\",\"@type\":\"@id\"}}}\u0000">
+```
 
 ## GenericFile Creation:
 
@@ -232,94 +319,6 @@ JMS Summary:
 ## Collections and Communities?
 TODO (Do we preserve Collections and Communities?)
 
-## Differences in Hydranorth2
-
-More details: https://github.com/ualbertalib/pushmi_pullyu/wiki/Fedora-JMS-discovery-for-HydraNorth2
-- JMS messages have more information but less details in hydranorth2
-- HydraNorth JMS messages seem to only contain the header info? No body is given unlike Hydranorth2
-
-Sample Object from Hydranorth:
-```ruby
-#<Stomp::Message:0x00000002371070
- @body="",
- @command="MESSAGE",
- @headers=
-  {"expires"=>"0",
-   "org.fcrepo.jms.properties"=>"http://www.jcp.org/jcr/1.0lastModified",
-   "org.fcrepo.jms.identifier"=>"/dev",
-   "destination"=>"/topic/fedora",
-   "org.fcrepo.jms.eventType"=>"http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED",
-   "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba",
-   "priority"=>"4",
-   "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8983/fedora/rest",
-   "org.fcrepo.jms.timestamp"=>"1489698488670",
-   "message-id"=>"ID:murny-40443-1489685964249-3:1:1:1:227",
-   "persistent"=>"true",
-   "timestamp"=>"1489698488672"},
- @original=
-  "MESSAGE\n" +
-  "expires:0\n" +
-  "org.fcrepo.jms.properties:http://www.jcp.org/jcr/1.0lastModified\n" +
-  "org.fcrepo.jms.identifier:/dev\n" +
-  "destination:/topic/fedora\n" +
-  "org.fcrepo.jms.eventType:http://fedora.info/definitions/v4/repository#PROPERTY_CHANGED\n" +
-  "subscription:506d73961e148f1f3f6a08b86609c69434cceaba\n" +
-  "priority:4\n" +
-  "org.fcrepo.jms.baseURL:http://127.0.0.1:8983/fedora/rest\n" +
-  "org.fcrepo.jms.timestamp:1489698488670\n" +
-  "message-id:ID:murny-40443-1489685964249-3:1:1:1:227\n" +
-  "persistent:true\n" +
-  "timestamp:1489698488672\n" +
-  "\n" +
-  "\u0000">
-```
-
-Sample Object from HydraNorth2:
-```ruby
-#<Stomp::Message:0x00000000d61f78
- @body=
-  "{\"id\":\"http://127.0.0.1:8984/rest/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2\",\"type\":[\"http://www.w3.org/ns/ldp#Container\",\"http://fedora.info/definitions/v4/repository#Resource\",\"http://fedora.info/definitions/v4/repository#Container\",\"http://www.w3.org/ns/ldp#RDFSource\",\"http://www.w3.org/ns/prov#Entity\"],\"isPartOf\":\"http://127.0.0.1:8984/rest\",\"wasGeneratedBy\":{\"type\":[\"http://fedora.info/definitions/v4/event#ResourceCreation\",\"http://fedora.info/definitions/v4/event#ResourceModification\",\"http://www.w3.org/ns/prov#Activity\"],\"identifier\":\"urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2\",\"atTime\":\"2017-03-16T21:19:28.244Z\"},\"wasAttributedTo\":[{\"type\":\"http://www.w3.org/ns/prov#Person\",\"name\":\"bypassAdmin\"},{\"type\":\"http://www.w3.org/ns/prov#SoftwareAgent\",\"name\":\"Faraday v0.10.1\"}],\"@context\":{\"prov\":\"http://www.w3.org/ns/prov#\",\"foaf\":\"http://xmlns.com/foaf/0.1/\",\"dcterms\":\"http://purl.org/dc/terms/\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"type\":\"@type\",\"id\":\"@id\",\"name\":{\"@id\":\"foaf:name\",\"@type\":\"xsd:string\"},\"identifier\":{\"@id\":\"dcterms:identifier\",\"@type\":\"@id\"},\"isPartOf\":{\"@id\":\"dcterms:isPartOf\",\"@type\":\"@id\"},\"atTime\":{\"@id\":\"prov:atTime\",\"@type\":\"xsd:dateTime\"},\"wasAttributedTo\":{\"@id\":\"prov:wasAttributedTo\",\"@type\":\"@id\"},\"wasGeneratedBy\":{\"@id\":\"prov:wasGeneratedBy\",\"@type\":\"@id\"}}}",
- @command="MESSAGE",
- @headers=
-  {"expires"=>"0",
-   "org.fcrepo.jms.identifier"=>"/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2",
-   "org.fcrepo.jms.user"=>"bypassAdmin",
-   "org.fcrepo.jms.resourceType"=>
-    "http://www.w3.org/ns/ldp#Container,http://fedora.info/definitions/v4/repository#Resource,http://fedora.info/definitions/v4/repository#Container,http://www.w3.org/ns/ldp#RDFSource",
-   "destination"=>"/topic/fedora",
-   "org.fcrepo.jms.eventType"=>
-    "http://fedora.info/definitions/v4/event#ResourceCreation,http://fedora.info/definitions/v4/event#ResourceModification",
-   "subscription"=>"506d73961e148f1f3f6a08b86609c69434cceaba",
-   "priority"=>"4",
-   "org.fcrepo.jms.baseURL"=>"http://127.0.0.1:8984/rest",
-   "org.fcrepo.jms.eventID"=>"urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2",
-   "org.fcrepo.jms.timestamp"=>"1489699168244",
-   "message-id"=>"ID:murny-34627-1489699146807-4:1:1:1:1",
-   "persistent"=>"true",
-   "org.fcrepo.jms.userAgent"=>"Faraday v0.10.1",
-   "timestamp"=>"1489699168433"},
- @original=
-  "MESSAGE\n" +
-  "expires:0\n" +
-  "org.fcrepo.jms.identifier:/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2\n" +
-  "org.fcrepo.jms.user:bypassAdmin\n" +
-  "org.fcrepo.jms.resourceType:http://www.w3.org/ns/ldp#Container,http://fedora.info/definitions/v4/repository#Resource,http://fedora.info/definitions/v4/repository#Container,http://www.w3.org/ns/ldp#RDFSource\n" +
-  "destination:/topic/fedora\n" +
-  "org.fcrepo.jms.eventType:http://fedora.info/definitions/v4/event#ResourceCreation,http://fedora.info/definitions/v4/event#ResourceModification\n" +
-  "subscription:506d73961e148f1f3f6a08b86609c69434cceaba\n" +
-  "priority:4\n" +
-  "org.fcrepo.jms.baseURL:http://127.0.0.1:8984/rest\n" +
-  "org.fcrepo.jms.eventID:urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2\n" +
-  "org.fcrepo.jms.timestamp:1489699168244\n" +
-  "message-id:ID:murny-34627-1489699146807-4:1:1:1:1\n" +
-  "persistent:true\n" +
-  "org.fcrepo.jms.userAgent:Faraday v0.10.1\n" +
-  "timestamp:1489699168433\n" +
-  "\n" +
-  "{\"id\":\"http://127.0.0.1:8984/rest/dev/3d/b0/af/2a/3db0af2a-4155-4f78-b81f-1ac9fa8e98b2\",\"type\":[\"http://www.w3.org/ns/ldp#Container\",\"http://fedora.info/definitions/v4/repository#Resource\",\"http://fedora.info/definitions/v4/repository#Container\",\"http://www.w3.org/ns/ldp#RDFSource\",\"http://www.w3.org/ns/prov#Entity\"],\"isPartOf\":\"http://127.0.0.1:8984/rest\",\"wasGeneratedBy\":{\"type\":[\"http://fedora.info/definitions/v4/event#ResourceCreation\",\"http://fedora.info/definitions:
-/v4/event#ResourceModification\",\"http://www.w3.org/ns/prov#Activity\"],\"identifier\":\"urn:uuid:cded2bcd-afab-4820-9061-d0768c45d4b2\",\"atTime\":\"2017-03-16T21:19:28.244Z\"},\"wasAttributedTo\":[{\"type\":\"http://www.w3.org/ns/prov#Person\",\"name\":\"bypassAdmin\"},{\"type\":\"http://www.w3.org/ns/prov#SoftwareAgent\",\"name\":\"Faraday v0.10.1\"}],\"@context\":{\"prov\":\"http://www.w3.org/ns/prov#\",\"foaf\":\"http://xmlns.com/foaf/0.1/\",\"dcterms\":\"http://purl.org/dc/terms/\",\"xsd\":\"http://www.w3.org/2001/XMLSchema#\",\"type\":\"@type\",\"id\":\"@id\",\"name\":{\"@id\":\"foaf:name\",\"@type\":\"xsd:string\"},\"identifier\":{\"@id\":\"dcterms:identifier\",\"@type\":\"@id\"},\"isPartOf\":{\"@id\":\"dcterms:isPartOf\",\"@type\":\"@id\"},\"atTime\":{\"@id\":\"prov:atTime\",\"@type\":\"xsd:dateTime\"},\"wasAttributedTo\":{\"@id\":\"prov:wasAttributedTo\",\"@type\":\"@id\"},\"wasGeneratedBy\":{\"@id\":\"prov:wasGeneratedBy\",\"@type\":\"@id\"}}}\u0000">
-```
-
 ## Concerns? 
 Workflow shows big concerns regarding Hydra's implementations. 
 
@@ -330,5 +329,6 @@ Doing an update we are greedily re-saving Communities and Collections objects wh
 Also with regards to `pushmi_pullyu` JMS messages  seem to just indicate "something" changes/added....have to look up "something" in fedora...which means:
 - Performance issues? As you need to hit fedora to see what the "something" object may actually be? A GenericFile? A Collection? A Batch? Permissions, etc. 
 - How do you cut down and filter the noise? where do we decide when we should preserve an item. Do we want to preserve all these objects? Or just GenericFiles?
+- Hitting Fedora to get more information and retrieving the objects violates Ray's security requirements?
 
-**When, how and where do we decide to preserve the items is the big question?**
+**So big question that is left to answer is...When, how and where do we decide to preserve the items? How do we cut through the noise? Preserving live and ever changing data is a hard problem in itself. Never mind the cascading of save's that hydra workflows live by when saving or updating an object**
