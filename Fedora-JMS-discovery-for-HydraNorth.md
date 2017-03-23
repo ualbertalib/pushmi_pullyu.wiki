@@ -330,5 +330,6 @@ Also with regards to `pushmi_pullyu` JMS messages  seem to just indicate "someth
 - Performance issues? As you need to hit fedora to see what the "something" object may actually be? A GenericFile? A Collection? A Batch? Permissions, etc. 
 - How do you cut down and filter the noise? where do we decide when we should preserve an item. Do we want to preserve all these objects? Or just GenericFiles?
 - Hitting Fedora to get more information and retrieving the objects violates Ray's security requirements?
+- Questions about when upgrading to Fedora 3 to Fedora 4 (hydranorth2 or in general for hydranorth) this will change alot of this workflow and the solution we come up with.
 
 **So big question that is left to answer is...When, how and where do we decide to preserve the items? How do we cut through the noise? Preserving live and ever changing data is a hard problem in itself. Never mind the cascading of save's that hydra workflows live by when saving or updating an object**
